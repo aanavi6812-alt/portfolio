@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Aanavi Singh Arya – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1a1208;--paper:#faf7f2;--paper2:#f2ede3;--accent:#c0392b;--muted:#7a6f5e;--border:#d5cfc3;--gold:#b8860b}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+
+.masthead{background:var(--ink);border-bottom:4px solid var(--accent);position:relative;overflow:hidden}
+.masthead::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,0.03) 39px,rgba(255,255,255,0.03) 40px);pointer-events:none}
+.masthead-inner{max-width:900px;margin:0 auto;padding:48px 32px 36px;position:relative}
+.dateline{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;font-weight:500}
+.name{font-family:'Playfair Display',serif;font-size:clamp(36px,7vw,72px);font-weight:700;line-height:1;color:#faf7f2;letter-spacing:-.02em}
+.name em{font-style:italic;color:#e8dcc8}
+.tagline{font-size:13px;color:#b0a898;margin-top:14px;letter-spacing:.05em;text-transform:uppercase;font-weight:300}
+.tagline span{color:var(--accent);margin:0 8px}
+.byline-count{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;margin-top:18px;border-radius:2px}
+
+.nav-bar{background:var(--paper2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:900px;margin:0 auto;padding:0 32px;display:flex;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-btn{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:none;border:none;border-bottom:3px solid transparent;padding:14px 16px;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s;flex-shrink:0}
+.nav-btn:hover{color:var(--ink)}
+.nav-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+main{max-width:900px;margin:0 auto;padding:0 32px 80px}
+.beat-section{display:none}
+.beat-section.visible{display:block}
+
+.section-header{padding:36px 0 20px;border-bottom:1px solid var(--border);margin-bottom:28px}
+.section-label{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.section-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--ink)}
+.section-desc{font-size:13px;color:var(--muted);margin-top:6px;font-weight:300}
+
+.articles-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
+.article-card{background:var(--paper);padding:22px 24px;transition:background .15s;display:flex;flex-direction:column}
+.article-card:hover{background:var(--paper2)}
+.article-num{font-family:'Playfair Display',serif;font-size:11px;font-style:italic;color:var(--border);margin-bottom:8px;display:block}
+.article-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;line-height:1.4;color:var(--ink);margin-bottom:8px;flex:1}
+.article-meta{font-size:11px;color:var(--muted);letter-spacing:.05em;margin-bottom:12px;display:flex;gap:12px;align-items:center}
+.pub{font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;font-size:10px}
+.read-link{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;padding-bottom:1px;align-self:flex-start}
+.read-link:hover{border-bottom-color:var(--accent)}
+
+.about-wrap{padding:36px 0}
+.about-lede{font-family:'Playfair Display',serif;font-size:22px;font-style:italic;color:var(--ink);line-height:1.5;border-left:3px solid var(--accent);padding-left:20px;margin-bottom:28px}
+.about-body{font-size:14.5px;color:var(--muted);line-height:1.85;max-width:640px}
+.about-stats{display:flex;gap:32px;margin-top:32px;flex-wrap:wrap}
+.stat-box{text-align:center;min-width:90px}
+.stat-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--accent);display:block;line-height:1}
+.stat-label{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:5px;display:block}
+.skills-row{margin-top:28px;display:flex;gap:8px;flex-wrap:wrap}
+.skill-tag{font-size:11px;font-weight:500;letter-spacing:.06em;padding:5px 12px;border:1px solid var(--border);color:var(--ink);text-transform:uppercase;border-radius:1px;background:var(--paper2)}
+
+.social-intro{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:32px;max-width:640px}
+.account-block{margin-bottom:40px}
+.account-header{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:2px solid var(--border);margin-bottom:20px}
+.account-handle{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink)}
+.account-handle a{color:var(--ink);text-decoration:none}
+.account-handle a:hover{color:var(--accent)}
+.account-type{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:500;background:rgba(192,57,43,0.08);padding:3px 10px;border-radius:1px}
+.account-desc{font-size:13px;color:var(--muted);margin-top:4px}
+
+.reels-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:8px}
+.reel-card{background:var(--paper);padding:18px 20px;transition:background .15s}
+.reel-card:hover{background:var(--paper2)}
+.reel-label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:6px;display:block}
+.reel-title{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;line-height:1.4;color:var(--ink);margin-bottom:10px}
+.reel-stat{font-size:11px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.reel-stat .views{font-weight:500;color:var(--ink)}
+.reel-link{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;padding-bottom:1px}
+.reel-link:hover{border-bottom-color:var(--accent)}
+
+.posts-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
+.post-card{background:var(--paper);padding:18px 20px;transition:background .15s}
+.post-card:hover{background:var(--paper2)}
+.post-title{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;line-height:1.4;color:var(--ink);margin-bottom:8px}
+.post-meta{font-size:11px;color:var(--muted);margin-bottom:10px}
+
+.contact-wrap{padding:36px 0;max-width:520px}
+.contact-lede{font-family:'Playfair Display',serif;font-size:20px;font-style:italic;color:var(--ink);margin-bottom:20px;line-height:1.5}
+.contact-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.contact-label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);width:90px;flex-shrink:0}
+.contact-val{font-size:14px;color:var(--ink)}
+.contact-val a{color:var(--accent);text-decoration:none}
+.contact-val a:hover{text-decoration:underline}
+
+@media(max-width:580px){
+  .articles-grid{grid-template-columns:1fr}
+  .reels-grid{grid-template-columns:1fr 1fr}
+  .posts-grid{grid-template-columns:1fr}
+  .nav-btn{padding:14px 10px;font-size:11px}
+  main{padding:0 16px 80px}
+  .masthead-inner{padding:32px 16px 28px}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="dateline">Portfolio · The Tribune Internship · 2024–25</p>
+    <h1 class="name">Aanavi <em>Singh</em> Arya</h1>
+    <p class="tagline">Journalism Student <span>·</span> BAJMC VI Semester <span>·</span> The Tribune</p>
+    <span class="byline-count">50+ Published Bylines</span>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="show('about',this)">About</button>
+    <button class="nav-btn" onclick="show('crime',this)">Crime</button>
+    <button class="nav-btn" onclick="show('health',this)">Health</button>
+    <button class="nav-btn" onclick="show('civic',this)">Civic & LPG</button>
+    <button class="nav-btn" onclick="show('education',this)">Education</button>
+    <button class="nav-btn" onclick="show('culture',this)">Culture</button>
+    <button class="nav-btn" onclick="show('social',this)">Social Media</button>
+    <button class="nav-btn" onclick="show('contact',this)">Contact</button>
+  </div>
+</nav>
+
+<main>
+
+<section class="beat-section visible" id="about">
+  <div class="about-wrap">
+    <p class="about-lede">"Stories don't wait — and neither do I."</p>
+    <p class="about-body">I'm Aanavi Singh Arya, a journalism student in my sixth semester of the Bachelor of Arts in Journalism and Mass Communication (BAJMC) programme. For the past two and a half months, I interned at <strong>The Tribune</strong> — one of India's most respected English-language dailies — where I reported across beats including crime, health, civic affairs, education, and culture.<br><br>This portfolio showcases a curated selection of my published bylines from The Tribune, along with highlights from my social media work across multiple organisations. Every story here reflects my commitment to ground-level reporting, accuracy, and public-interest journalism.</p>
+    <div class="about-stats">
+      <div class="stat-box"><span class="stat-num">50+</span><span class="stat-label">Bylines</span></div>
+      <div class="stat-box"><span class="stat-num">2.5</span><span class="stat-label">Months at Tribune</span></div>
+      <div class="stat-box"><span class="stat-num">5</span><span class="stat-label">Beats Covered</span></div>
+      <div class="stat-box"><span class="stat-num">53.7K</span><span class="stat-label">Top Reel Views</span></div>
+    </div>
+    <div class="skills-row">
+      <span class="skill-tag">Field Reporting</span>
+      <span class="skill-tag">Feature Writing</span>
+      <span class="skill-tag">Crime Beat</span>
+      <span class="skill-tag">Health Journalism</span>
+      <span class="skill-tag">Civic Affairs</span>
+      <span class="skill-tag">Cultural Reporting</span>
+      <span class="skill-tag">Reels & Video</span>
+      <span class="skill-tag">Social Media</span>
+      <span class="skill-tag">Content Strategy</span>
+    </div>
+  </div>
+</section>
+
+<section class="beat-section" id="crime">
+  <div class="section-header">
+    <p class="section-label">Beat — 01</p>
+    <h2 class="section-title">Crime</h2>
+    <p class="section-desc">Ground-level crime reporting from courts, police stations, and communities.</p>
+  </div>
+  <div class="articles-grid" id="crime-grid"></div>
+</section>
+
+<section class="beat-section" id="health">
+  <div class="section-header">
+    <p class="section-label">Beat — 02</p>
+    <h2 class="section-title">Health</h2>
+    <p class="section-desc">Public health, hospital access, disease awareness, and community well-being.</p>
+  </div>
+  <div class="articles-grid" id="health-grid"></div>
+</section>
+
+<section class="beat-section" id="civic">
+  <div class="section-header">
+    <p class="section-label">Beat — 03</p>
+    <h2 class="section-title">Civic Issues & LPG Crisis</h2>
+    <p class="section-desc">Infrastructure, essential services, and the LPG supply crisis affecting everyday households.</p>
+  </div>
+  <div class="articles-grid" id="civic-grid"></div>
+</section>
+
+<section class="beat-section" id="education">
+  <div class="section-header">
+    <p class="section-label">Beat — 04</p>
+    <h2 class="section-title">Education</h2>
+    <p class="section-desc">Schools, universities, policy, and the students navigating it all.</p>
+  </div>
+  <div class="articles-grid" id="education-grid"></div>
+</section>
+
+<section class="beat-section" id="culture">
+  <div class="section-header">
+    <p class="section-label">Beat — 05</p>
+    <h2 class="section-title">Culture & Features</h2>
+    <p class="section-desc">Festivals, artists, traditions, and the cultural pulse of the region.</p>
+  </div>
+  <div class="articles-grid" id="culture-grid"></div>
+</section>
+
+<section class="beat-section" id="social">
+  <div class="section-header">
+    <p class="section-label">Digital Work</p>
+    <h2 class="section-title">Social Media</h2>
+    <p class="section-desc">Content creation, reels, and audience engagement across three organisations.</p>
+  </div>
+  <p class="social-intro">Alongside print journalism, I have managed Instagram accounts for cultural, literary, and corporate organisations — creating reels, event coverage, and engagement content. My top reel reached <strong>53,700+ views</strong> with 4+ days of total watch time.</p>
+
+  <div class="account-block">
+    <div class="account-header">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+          <span class="account-handle"><a href="https://www.instagram.com/bhopal_literature_festival" target="_blank">@bhopal_literature_festival</a></span>
+          <span class="account-type">Reels · Event Coverage</span>
+        </div>
+        <p class="account-desc">Bhopal Literature & Art Festival — The Knowledge Kumbh &nbsp;·&nbsp; 3,021 followers &nbsp;·&nbsp; 537 posts</p>
+      </div>
+    </div>
+    <div class="reels-grid">
+      <div class="reel-card">
+        <span class="reel-label">🎬 Reel</span>
+        <p class="reel-title">Tribal Art Camp & Fair 2026 — 92 Artists, 25 Art Forms, Bharat Bhawan</p>
+        <p class="reel-stat">👁 <span class="views">53,700 views</span> &nbsp;·&nbsp; 1.3K likes &nbsp;·&nbsp; 868 shares</p>
+        <a class="reel-link" href="https://www.instagram.com/reel/DTSuvhZEusB/?igsh=dndzdjd5d282eGJx" target="_blank">Watch Reel ↗</a>
+      </div>
+      <div class="reel-card">
+        <span class="reel-label">🎬 Reel</span>
+        <p class="reel-title">BLF 2026 — Dastan-e-Gurudutt storytelling session ft. @fouziadastango</p>
+        <p class="reel-stat">👁 <span class="views">9,803 views</span></p>
+        <a class="reel-link" href="https://www.instagram.com/reel/DTXBoiLgbX-/?igsh=a3FjZzZzeXJucHR2" target="_blank">Watch Reel ↗</a>
+      </div>
+      <div class="reel-card">
+        <span class="reel-label">🎬 Reel</span>
+        <p class="reel-title">BLF 2026 Antarang — Live session coverage, 100+ Thinkers, 60+ Sessions</p>
+        <p class="reel-stat">👁 <span class="views">6,773 views</span></p>
+        <a class="reel-link" href="https://www.instagram.com/reel/DTQXNP9DSXd/?igsh=MWlhM2V4Mm01YmJ3Zg==" target="_blank">Watch Reel ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="account-block">
+    <div class="account-header">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+          <span class="account-handle"><a href="https://www.instagram.com/hrizen.official" target="_blank">@hrizen.official</a></span>
+          <span class="account-type">Corporate · HR Content</span>
+        </div>
+        <p class="account-desc">HriZen — HR Consulting Agency, Noida &nbsp;·&nbsp; 1,926 followers &nbsp;·&nbsp; 301 posts</p>
+      </div>
+    </div>
+    <div class="posts-grid">
+      <div class="post-card">
+        <p class="reel-label">📊 Infographic Post</p>
+        <p class="post-title">Gender Pay Gap — Women aged 25–34 earn 93 cents per dollar (Pew Research)</p>
+        <p class="post-meta">Data-driven awareness content on workplace equity</p>
+        <a class="reel-link" href="https://www.instagram.com/p/Cc9lnwNr6HZ/?igsh=MWVicTViMGk0d3llMw==" target="_blank">View Post ↗</a>
+      </div>
+      <div class="post-card">
+        <p class="reel-label">🎉 Campaign Series</p>
+        <p class="post-title">HriZen 5-Year Anniversary — Team spotlight series featuring 9+ employee testimonials</p>
+        <p class="post-meta">Multi-post campaign &nbsp;·&nbsp; Brand storytelling</p>
+        <a class="reel-link" href="https://www.instagram.com/webclixs?igsh=cmFpNmJhaHl3OG41" target="_blank">View Profile ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="account-block">
+    <div class="account-header">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+          <span class="account-handle"><a href="https://www.instagram.com/litsoc.jlu" target="_blank">@litsoc.jlu</a></span>
+          <span class="account-type">College · Literary Club</span>
+        </div>
+        <p class="account-desc">Literary Club, Jagran Lakecity University &nbsp;·&nbsp; 245 followers &nbsp;·&nbsp; 53 posts</p>
+      </div>
+    </div>
+    <div class="reels-grid">
+      <div class="reel-card">
+        <span class="reel-label">🎬 Reel</span>
+        <p class="reel-title">Anti-Ragging Campaign — JLU Bhopal awareness reel</p>
+        <p class="reel-stat">College community outreach content</p>
+        <a class="reel-link" href="https://www.instagram.com/reel/DFnN37PPskC/?igsh=MXV1cXBobnhwZGppNg==" target="_blank">Watch Reel ↗</a>
+      </div>
+      <div class="reel-card">
+        <span class="reel-label">🎬 Reel</span>
+        <p class="reel-title">Literary Club event coverage — campus cultural reel</p>
+        <p class="reel-stat">Event documentation & student engagement</p>
+        <a class="reel-link" href="https://www.instagram.com/reel/DCQt5TeovNw/?igsh=cXlxbnlrc2tkMzFl" target="_blank">Watch Reel ↗</a>
+      </div>
+      <div class="reel-card" style="background:var(--paper2);display:flex;align-items:center;justify-content:center;min-height:120px">
+        <p style="font-size:12px;color:var(--muted);text-align:center;font-style:italic;font-family:'Playfair Display',serif">Club Secretary<br/>& Content Lead</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="beat-section" id="contact">
+  <div class="section-header">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-title">Contact</h2>
+  </div>
+  <div class="contact-wrap">
+    <p class="contact-lede">Open to opportunities in journalism, media, and communications.</p>
+    <div class="contact-row"><span class="contact-label">Name</span><span class="contact-val">Aanavi Singh Arya</span></div>
+    <div class="contact-row"><span class="contact-label">Programme</span><span class="contact-val">BAJMC, Semester VI</span></div>
+    <div class="contact-row"><span class="contact-label">Email</span><span class="contact-val"><a href="mailto:aanavi6812@gmail.com">aanavi6812@gmail.com</a></span></div>
+    <div class="contact-row"><span class="contact-label">Phone</span><span class="contact-val"><a href="tel:+917428250944">+91 74282 50944</a></span></div>
+    <div class="contact-row"><span class="contact-label">Instagram</span><span class="contact-val"><a href="https://www.instagram.com/bhopal_literature_festival" target="_blank">@bhopal_literature_festival</a></span></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const arrow=`<svg viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:10px;height:10px"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const articles={
+  crime:[
+    {title:"Bomb threat call made to Chandigarh DC office and Panjab University, nothing suspicious found",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/bomb-threat-call-made-to-dc-office-and-panjab-university-nothing-suspicious-found/"},
+    {title:"2 injured as car overturns near Panchkula's Sector 6",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/2-injured-as-car-overturns-near-panchkulas-sector-6/"},
+    {title:"Chandigarh PGI doctor duped of Rs 1.10 crore in fraudulent investment scheme",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/chandigarh-pgi-doctor-duped-of-1-10-crore-in-fraudulent-investment-scheme/"},
+    {title:"Chandigarh Police nab three from Gujarat for Rs 46 lakh digital arrest fraud",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/chandigarh-police-nab-three-from-gujarat-for-46-lakh-digital-arrest-fraud/"},
+  ],
+  health:[
+    {title:"Chandigarh emerging North India's robotic surgery hub",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/chandigarh-emerging-north-indias-robotic-surgery-hub/"},
+    {title:"PGIMER organises conference on rare tumour treatments",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/pgimer-organises-conference-on-rare-tumour-treatments/"},
+    {title:"Doctors spotlight women's health at Mohali conference",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/doctors-spotlight-womens-health-at-mohali-conference/"},
+    {title:"Perimenopause awareness in spotlight at symposium",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/perimenopause-awareness-in-spotlight-at-symposium/"},
+    {title:"Rs 25-crore arrear dispute: PGI contract workers announce indefinite strike",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/rs-25-crore-arrear-dispute-pgi-contract-workers-announce-indefinite-strike/"},
+  ],
+  civic:[
+    {title:"Growing unsafe black market of LPG raises safety concerns in Chandigarh",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/growing-unsafe-black-market-of-lpg-raises-safety-concerns/"},
+    {title:"Karan Aujla show scaled down by LPG crisis",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/aujla-show-scaled-down-by-lpg-crisis/"},
+    {title:"LPG shortage 'wrapping up' tiffin service; students, professionals hit",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/lpg-shortage-wrapping-up-tiffin-service-in-city-students-professionals-hit/"},
+    {title:"Why long queues if LPG cylinder supply normal?",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/why-long-queues-if-lpg-cylinder-supply-normal/"},
+  ],
+  education:[
+    {title:"Class XII pupil fights odds, makes it to exam centre in ambulance in Chandigarh",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/class-xii-pupil-fights-odds-makes-it-to-exam-centre-in-ambulance-in-chandigarh/"},
+    {title:"Visually impaired students of Chandigarh institute excel in Class X exams despite odds",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/visually-impaired-students-of-chandigarh-institute-excel-in-class-x-exams-despite-odds/"},
+    {title:"Panjab varsity's Rs 110-cr auditorium opens for business with tech college alumni meet",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/panjab-varsitys-rs-110-cr-auditorium-opens-for-business-with-tech-college-alumni-meet/"},
+  ],
+  culture:[
+    {title:"Chandigarh celebrates Baisakhi with spiritual fervour, community spirit",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/chandigarh-celebrates-baisakhi-with-spiritual-fervour-community-spirit/"},
+    {title:"Panchkula: Festive glow lights up grey skies on first Navratra",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/festive-glow-lights-up-grey-skies-on-first-navratra/"},
+    {title:"Special stars shine at Punjab Kala Bhawan on World Down Syndrome Day",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/special-stars-shine-at-punjab-kala-bhawan-on-world-down-syndrome-day/"},
+    {title:"Rose Festival 2026: Exhibition for specially abled artists a big draw",date:"2026",link:"https://www.tribuneindia.com/news/chandigarh/rose-festival-2026-exhibition-for-specially-abled-artists-a-big-draw/"},
+    {title:"Sikh Arts & Film Festival celebrates cinema, community heritage, technology in Chandigarh",date:"2025",link:"https://www.tribuneindia.com/news/chandigarh/sikh-arts-film-festival-celebrates-cinema-community-heritage-technology-in-city/"},
+  ]
+};
+
+function buildGrid(beat){
+  const grid=document.getElementById(beat+'-grid');
+  if(!grid)return;
+  articles[beat].forEach((a,i)=>{
+    const n=String(i+1).padStart(2,'0');
+    grid.innerHTML+=`<div class="article-card">
+      <span class="article-num">No. ${n}</span>
+      <h3 class="article-title">${a.title}</h3>
+      <div class="article-meta"><span class="pub">The Tribune</span><span>${a.date}</span></div>
+      <a class="read-link" href="${a.link}" target="_blank">Read Article ${arrow}</a>
+    </div>`;
+  });
+}
+Object.keys(articles).forEach(buildGrid);
+
+function show(id,btn){
+  document.querySelectorAll('.beat-section').forEach(s=>s.classList.remove('visible'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
